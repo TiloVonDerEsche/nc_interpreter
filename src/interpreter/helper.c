@@ -341,14 +341,13 @@ int read_config(const char* fpath, Config* config) {
 
                             // Dynamically compute bucket index based on first letter (case-insensitive)
                             size_t bucket_index = tolower((unsigned char)attr_name[0]) - 'a';
-                            printf("bucket_index=%lu, for attr_name=%s!\n",bucket_index, attr_name);
                             if (bucket_index < 26) {
                                 int placed = 0;
                                 for (size_t i = 0; i < LETTER_BUCKET_SIZE; i++) {
                                     if (config->marked_attrs[bucket_index][i] == NULL) {
                                         config->marked_attrs[bucket_index][i] = attr_name;
                                         placed = 1;
-                                        printf("Placed attr_name=%s, in marked_attrs at bi=%lu, i=%lu!\n",attr_name,bucket_index,i);
+                                        //printf("Placed attr_name=%s, in marked_attrs at bi=%lu, i=%lu!\n",attr_name,bucket_index,i);
                                         break;
                                     }
                                 }
@@ -372,10 +371,10 @@ int read_config(const char* fpath, Config* config) {
         }
     }
 
-    for(size_t bucket_index = 0; bucket_index<26; bucket_index++) {
+    /*for(size_t bucket_index = 0; bucket_index<26; bucket_index++) {
       printf("marked_attrs[%lu][0]=%s\n",
       bucket_index, config->marked_attrs[bucket_index][0]);
-    }
+    }*/
 
     fclose(file);
     return 0;
