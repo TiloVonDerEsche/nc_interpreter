@@ -12,6 +12,9 @@ FILE* tl = NULL;
 FILE* ncc_points = NULL;
 FILE* marked_attrs_delta_file = NULL;
 
+
+
+char* marked_attrs[26][LETTER_BUCKET_SIZE] = {0};
 //===========Functions===========//
 //-----file functions-----//
 FILE* init_file(char* f_path, char* f_header) {

@@ -1,4 +1,4 @@
-laser_status==0 -> {0,0,0};
+//laser_status==0 -> {0,0,0};
 //laser_status==1 -> {0,155,100};
 
 B !=0 -> {0,155,100}; //Kühlkanal

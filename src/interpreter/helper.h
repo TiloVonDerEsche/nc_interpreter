@@ -4,34 +4,6 @@
 #include "khashl.h"
 #include "stack/frames.h"
 
-//===========Structs Typedefs===========//
-typedef struct {
-  float x;
-  float y;
-  float z;
-} vec3D;
-
-typedef struct {
-  int hmhis_to_stdout;
-  int hmhis_to_file;
-  int save_ncc_points;
-  int tracks_def_by;
-  int track_mid_len;
-  unsigned char attrs_bitmap; //8-Bitmap
-  unsigned char debug_bitmap;
-
-  //filepaths as strings
-  char mpf_file[256];
-  char track_list_csv[256];
-  char ncc_points_csv[256];
-  char marked_attrs_delta_csv[256];
-  char hmhis_json[256];
-} Config;
-
-//NOTE Why isn't the Track typedef defined here?
-//==========Typedefs==========//
-typedef unsigned char ubyte;
-
 //===========Macros===========//
 KHASHL_MAP_INIT(KH_LOCAL,
   strfloat_t, strfloat,
@@ -82,6 +54,37 @@ KHASHL_MAP_INIT(KH_LOCAL,
 
 #define PI 3.14159265358979323846
 #define TO_RAD(deg) ((deg) * PI / 180.0)
+
+//===========Structs Typedefs===========//
+typedef struct {
+  float x;
+  float y;
+  float z;
+} vec3D;
+
+typedef struct {
+  int hmhis_to_stdout;
+  int hmhis_to_file;
+  int save_ncc_points;
+  int tracks_def_by;
+  int track_mid_len;
+  unsigned char attrs_bitmap; //8-Bitmap
+  unsigned char debug_bitmap;
+
+  char* marked_attrs[26][LETTER_BUCKET_SIZE];
+
+  //filepaths as strings
+  char mpf_file[256];
+  char track_list_csv[256];
+  char ncc_points_csv[256];
+  char marked_attrs_delta_csv[256];
+  char hmhis_json[256];
+} Config;
+
+//NOTE Why isn't the Track typedef defined here?
+//==========Typedefs==========//
+typedef unsigned char ubyte;
+
 //===========Extern Vars===========//
 
 extern Config config;
@@ -95,6 +98,8 @@ extern FILE* tl;
 extern FILE* ncc_points;
 extern FILE* marked_attrs_delta_file;
 extern FILE* yyin;
+
+extern char* marked_attrs[26][LETTER_BUCKET_SIZE];
 
 extern void label_finder(FILE* fp);
 extern int yyparse();

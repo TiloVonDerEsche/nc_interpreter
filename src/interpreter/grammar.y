@@ -141,6 +141,12 @@
     //h = init_hashmap(); //h is global in helper.c for now
     //stack_init(&call_stack, sizeof(CallFrame), 10);  // Max 10 include levels
     //stack_init(&jmp_stack, sizeof(JmpFrame), 100);   // Max 100 jump labels
+    char* attr_name = "Flow_gas_2";
+    size_t bucket_index = ((size_t)tolower(attr_name[0]))-97;
+    marked_attrs[bucket_index][0] = "Flow_gas_2";
+    marked_attrs[bucket_index][1] = "Flow_gas_3";
+    marked_attrs[bucket_index][2] = "Feeder_Speed_2";
+    marked_attrs[bucket_index][3] = "Feeder_Speed_3";
 }
 
 %%
@@ -627,31 +633,23 @@ int has_track_attr_changed(const char* varname) {
 
 
 int has_marked_attr_changed(const char* varname, float new_val) {
-  //char** marked_attrs; size_t num_marked_attrs
-  //TODO Sort char** marked_attrs when reading interpreter.cconf
-  //TODO Then only check in the marked_attrs list, at char varname[0]
-  //TODO How do we map indecies to chars? Perhaps use more memory for marked_attrs
-  //and then literally use: marked_attrs[(size_t)varname[0]]
-  //i.e. have a bucket for every letter of the alphabet, i.e. 26
-
-
   //Check if varname is a marked attr
   size_t bucket_index = ((size_t)tolower(varname[0]))-97; //0..25->a..z letter buckets
 
   for (size_t i = 0; i<LETTER_BUCKET_SIZE; i++) {
-      char* attr = marked_attrs[bucket_index][i];
+      const char* attr = marked_attrs[bucket_index][i];
       if (attr == NULL) {return FALSE;} //NOTE letter bucket does not contain our varname -> varname is not marked_attr
       if (strcmp(attr, varname) == 0) { //-> varname is marked_attr
         float old_val = get_var_val(varname);
         if(new_val != old_val) {
-          fprintf(marked_attrs_delta_file, "%lu, %lu, %s, %f -> %f\n",
+          fprintf(marked_attrs_delta_file, "%lu, %lu, %s, %f, %f\n",
             tid, pid, attr, old_val, new_val
           );
+          return TRUE;
         }
       }
   }
-  marked_attrs[i]
-
+  return FALSE; //Letter Bucket full -> No NULL or varname found
 }
 
 void write_track_line() {
@@ -696,6 +694,9 @@ float get_var_val(const char* varname) {
 }
 
 void set_var(const char* varname, float fnum) {
+  has_track_attr_changed(varname);
+  has_marked_attr_changed(varname, fnum);
+
   khint_t k;
   int absent;
 
@@ -706,8 +707,6 @@ void set_var(const char* varname, float fnum) {
     kh_key(h, k) = strdup(varname);}
   kh_val(h, k) = fnum;
   //printf("Set %s to %f\n", varname, fnum);
-
-  has_track_attr_changed(varname);
 }
 
 void set_var_incr(const char* varname, float fnum) {

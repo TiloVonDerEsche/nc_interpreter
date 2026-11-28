@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
     machine_speed\
     ");
     marked_attrs_delta_file = init_file(config.marked_attrs_delta_csv,"Track_id, Point_id,\
-      attr_name,              \
+      attr_name,\
       old_val, new_val\
     ");
 
