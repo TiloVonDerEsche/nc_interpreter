@@ -10,6 +10,7 @@ vec3D origin_offset = {0,0,0};
 FILE* hmhis = NULL;
 FILE* tl = NULL;
 FILE* ncc_points = NULL;
+FILE* marked_attrs_delta_file = NULL;
 
 //===========Functions===========//
 //-----file functions-----//
@@ -302,6 +303,10 @@ int read_config(const char* fpath, Config* config) {
         else if (strcmp(key, "ncc_points_csv") == 0) {
             strncpy(config->ncc_points_csv, value, sizeof(config->ncc_points_csv) - 1);
             config->ncc_points_csv[sizeof(config->ncc_points_csv) - 1] = '\0';
+        }
+        else if (strcmp(key, "marked_attrs_delta_csv") == 0) {
+            strncpy(config->marked_attrs_delta_csv, value, sizeof(config->marked_attrs_delta_csv) - 1);
+            config->marked_attrs_delta_csv[sizeof(config->marked_attrs_delta_csv) - 1] = '\0';
         }
         else if (strcmp(key, "hmhis_json") == 0) {
             strncpy(config->hmhis_json, value, sizeof(config->hmhis_json) - 1);

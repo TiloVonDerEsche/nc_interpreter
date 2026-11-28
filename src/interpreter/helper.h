@@ -20,9 +20,11 @@ typedef struct {
   unsigned char attrs_bitmap; //8-Bitmap
   unsigned char debug_bitmap;
 
+  //filepaths as strings
   char mpf_file[256];
   char track_list_csv[256];
   char ncc_points_csv[256];
+  char marked_attrs_delta_csv[256];
   char hmhis_json[256];
 } Config;
 
@@ -66,6 +68,9 @@ KHASHL_MAP_INIT(KH_LOCAL,
 #define TDB_LASER 1
 #define TDB_ATTRS 2
 
+//for marked_attrs, sets how many marked_attrs with the same starting letter, can be saved
+#define LETTER_BUCKET_SIZE 10 //feeder_speed_2 feeder_speed_3, would go in the 'f' bucket
+
 #define TRUE 1 //normally every int != 0
 #define FALSE 0
 
@@ -88,6 +93,7 @@ extern strfloat_t* h;
 extern FILE* hmhis;
 extern FILE* tl;
 extern FILE* ncc_points;
+extern FILE* marked_attrs_delta_file;
 extern FILE* yyin;
 
 extern void label_finder(FILE* fp);

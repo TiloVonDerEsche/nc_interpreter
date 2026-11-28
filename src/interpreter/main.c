@@ -5,8 +5,8 @@ extern Config config;
 extern ubyte debug_bm;
 extern strfloat_t* h;
 
-extern FILE* hmhis;
-extern FILE* tl;
+//extern FILE* hmhis;
+//extern FILE* tl;
 
 extern void label_finder(FILE* fp);
 extern int yyparse();
@@ -49,6 +49,10 @@ int main(int argc, char *argv[])
     laser_status, laser_power,\
     machine_speed\
     ");
+    marked_attrs_delta_file = init_file(config.marked_attrs_delta_csv,"Track_id, Point_id,\
+      attr_name,              \
+      old_val, new_val\
+    ");
 
 
   exec(config.mpf_file); //set entry point -> Main_Program_File
@@ -57,6 +61,7 @@ int main(int argc, char *argv[])
   //printf("%lu tracks written to %s!\n",tid,config.track_list_csv);
   if(config.hmhis_to_file) {close_hmhis();}
   if(config.save_ncc_points) {fclose(ncc_points);}
+  fclose(marked_attrs_delta_file);
   fclose(tl);
   return 0;
 }

@@ -626,6 +626,34 @@ int has_track_attr_changed(const char* varname) {
 }
 
 
+int has_marked_attr_changed(const char* varname, float new_val) {
+  //char** marked_attrs; size_t num_marked_attrs
+  //TODO Sort char** marked_attrs when reading interpreter.cconf
+  //TODO Then only check in the marked_attrs list, at char varname[0]
+  //TODO How do we map indecies to chars? Perhaps use more memory for marked_attrs
+  //and then literally use: marked_attrs[(size_t)varname[0]]
+  //i.e. have a bucket for every letter of the alphabet, i.e. 26
+
+
+  //Check if varname is a marked attr
+  size_t bucket_index = ((size_t)tolower(varname[0]))-97; //0..25->a..z letter buckets
+
+  for (size_t i = 0; i<LETTER_BUCKET_SIZE; i++) {
+      char* attr = marked_attrs[bucket_index][i];
+      if (attr == NULL) {return FALSE;} //NOTE letter bucket does not contain our varname -> varname is not marked_attr
+      if (strcmp(attr, varname) == 0) { //-> varname is marked_attr
+        float old_val = get_var_val(varname);
+        if(new_val != old_val) {
+          fprintf(marked_attrs_delta_file, "%lu, %lu, %s, %f -> %f\n",
+            tid, pid, attr, old_val, new_val
+          );
+        }
+      }
+  }
+  marked_attrs[i]
+
+}
+
 void write_track_line() {
   fprintf(tl,"%lu,%f,%f,%f, %f,%f,%f, %f,%f, %u, %u,%f, %f\n",
   tid++,
