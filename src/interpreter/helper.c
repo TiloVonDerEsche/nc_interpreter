@@ -12,9 +12,6 @@ FILE* tl = NULL;
 FILE* ncc_points = NULL;
 FILE* marked_attrs_delta_file = NULL;
 
-
-
-char* marked_attrs[26][LETTER_BUCKET_SIZE] = {0};
 //===========Functions===========//
 //-----file functions-----//
 FILE* init_file(char* f_path, char* f_header) {
@@ -315,9 +312,69 @@ int read_config(const char* fpath, Config* config) {
             strncpy(config->hmhis_json, value, sizeof(config->hmhis_json) - 1);
             config->hmhis_json[sizeof(config->hmhis_json) - 1] = '\0';
         }
+        else if (strcmp(key, "marked_attrs") == 0) {
+            // Parses format: {"Flow_gas_2","Flow_gas_3","Feeder_Speed_2","Feeder_Speed_3"}
+            char* p = value;
+            while (*p && *p != '{') p++;
+            if (*p == '{') p++;
+
+            while (*p && *p != '}') {
+                // Skip whitespace, commas, and formatting chars
+                while (*p && (*p == ' ' || *p == '\t' || *p == ',' || *p == '\n' || *p == '\r')) p++;
+                if (*p == '}') break;
+
+                if (*p == '"') {
+                    p++; // skip opening quote
+                    char* start = p;
+                    while (*p && *p != '"') p++;
+                    size_t len = p - start;
+                    if (*p == '"') {
+                        p++; // skip closing quote
+                    }
+
+                    if (len > 0) {
+                        // Allocate persistent memory for the string
+                        char* attr_name = (char*)malloc(len + 1);
+                        if (attr_name) {
+                            memcpy(attr_name, start, len);
+                            attr_name[len] = '\0';
+
+                            // Dynamically compute bucket index based on first letter (case-insensitive)
+                            size_t bucket_index = tolower((unsigned char)attr_name[0]) - 'a';
+                            printf("bucket_index=%lu, for attr_name=%s!\n",bucket_index, attr_name);
+                            if (bucket_index < 26) {
+                                int placed = 0;
+                                for (size_t i = 0; i < LETTER_BUCKET_SIZE; i++) {
+                                    if (config->marked_attrs[bucket_index][i] == NULL) {
+                                        config->marked_attrs[bucket_index][i] = attr_name;
+                                        placed = 1;
+                                        printf("Placed attr_name=%s, in marked_attrs at bi=%lu, i=%lu!\n",attr_name,bucket_index,i);
+                                        break;
+                                    }
+                                }
+                                if (!placed) {
+                                    fprintf(stderr, "Warning: Bucket for letter '%c' is full, ignoring: %s\n", attr_name[0], attr_name);
+                                    free(attr_name);
+                                }
+                            } else {
+                                fprintf(stderr, "Warning: Invalid starting letter for attribute: %s\n", attr_name);
+                                free(attr_name);
+                            }
+                        }
+                    }
+                } else {
+                    p++;
+                }
+            }
+        }
         else {
           fprintf(stderr, "Warning: Unknown key: %s in config file: %s!\n", key,fpath);
         }
+    }
+
+    for(size_t bucket_index = 0; bucket_index<26; bucket_index++) {
+      printf("marked_attrs[%lu][0]=%s\n",
+      bucket_index, config->marked_attrs[bucket_index][0]);
     }
 
     fclose(file);

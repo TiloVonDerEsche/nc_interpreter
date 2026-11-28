@@ -99,8 +99,6 @@ extern FILE* ncc_points;
 extern FILE* marked_attrs_delta_file;
 extern FILE* yyin;
 
-extern char* marked_attrs[26][LETTER_BUCKET_SIZE];
-
 extern void label_finder(FILE* fp);
 extern int yyparse();
 

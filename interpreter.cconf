@@ -1,10 +1,6 @@
 mpf_file = "./test.nc";
 
-//mpf_file = "./data/nc_code/Niere/Layer10_2.spf";
-//mpf_file = "./data/nc_code/Niere/round_channel/main.mpf";
-
 //mpf_file = "./data/nc_code/Niere/POS_051_KERN_SG_V5.mpf";
-//mpf_file = "./data/nc_code/Niere/Tail_Cut.txt";
 
 //mpf_file = "./data/nc_code/Vase/05_Vase_130mm_CuAl10.mpf";
 
@@ -45,7 +41,10 @@ tracks_def_by = 0; //0->coord_lines,1->laser,2->attrs //0 for Vase; 1 for LASER_
 track_mid_len = 0; //10 for Vase
 //save_laser_off_tracks = 1;
 
+
+marked_attrs = {"A","VIT_TIR", "PUIS_LASER"}; //{"Flow_gas_2","Flow_gas_3","Feeder_Speed_2","Feeder_Speed_3"};
+
+marked_attrs_delta_csv = "./marked_deltas.csv";
 track_list_csv = "./track_list.csv";
 ncc_points_csv = "./ncc_points.csv";
-marked_attrs_delta_csv = "./marked_deltas.csv";
 hmhis_json = "./hmhis.json";

@@ -141,12 +141,6 @@
     //h = init_hashmap(); //h is global in helper.c for now
     //stack_init(&call_stack, sizeof(CallFrame), 10);  // Max 10 include levels
     //stack_init(&jmp_stack, sizeof(JmpFrame), 100);   // Max 100 jump labels
-    char* attr_name = "Flow_gas_2";
-    size_t bucket_index = ((size_t)tolower(attr_name[0]))-97;
-    marked_attrs[bucket_index][0] = "Flow_gas_2";
-    marked_attrs[bucket_index][1] = "Flow_gas_3";
-    marked_attrs[bucket_index][2] = "Feeder_Speed_2";
-    marked_attrs[bucket_index][3] = "Feeder_Speed_3";
 }
 
 %%
@@ -634,14 +628,15 @@ int has_track_attr_changed(const char* varname) {
 
 int has_marked_attr_changed(const char* varname, float new_val) {
   //Check if varname is a marked attr
-  size_t bucket_index = ((size_t)tolower(varname[0]))-97; //0..25->a..z letter buckets
+  //size_t bucket_index = ((size_t)tolower(varname[0]))-97;
+  size_t bucket_index = tolower((unsigned char)varname[0]) - 'a'; //0..25->a..z letter buckets
 
   for (size_t i = 0; i<LETTER_BUCKET_SIZE; i++) {
-      const char* attr = marked_attrs[bucket_index][i];
+      const char* attr = config.marked_attrs[bucket_index][i];
       if (attr == NULL) {return FALSE;} //NOTE letter bucket does not contain our varname -> varname is not marked_attr
       if (strcmp(attr, varname) == 0) { //-> varname is marked_attr
         float old_val = get_var_val(varname);
-        if(new_val != old_val) {
+        if(old_val != new_val) {
           fprintf(marked_attrs_delta_file, "%lu, %lu, %s, %f, %f\n",
             tid, pid, attr, old_val, new_val
           );
