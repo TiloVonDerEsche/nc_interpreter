@@ -1,11 +1,11 @@
-mpf_file = "./test.nc";
+//mpf_file = "./test.nc";
 
 //mpf_file = "./data/nc_code/Niere/POS_051_KERN_SG_V5.mpf";
 
 //mpf_file = "./data/nc_code/Vase/05_Vase_130mm_CuAl10.mpf";
 
 //mpf_file = "./data/nc_code/LOOP/LOOP_CUBE_10VX_FGM_FH33.mpf";
-//mpf_file = "./data/nc_code/LOOP/LOOP_CODE_CUBE_10VX_MM_FH33_50.mpf";
+mpf_file = "./data/nc_code/LOOP/LOOP_CODE_CUBE_10VX_MM_FH33_50.mpf";
 
 //mpf_file = "./data/nc_code/test/call/XYZ.mpf";
 //mpf_file = "./data/nc_code/test/color/g.mpf";
@@ -37,12 +37,12 @@ save_ncc_points = 0;
 128->[unmapped]
 */
 attrs_bitmap = 255;//Bitmap for attrs.
-tracks_def_by = 0; //0->coord_lines,1->laser,2->attrs //0 for Vase; 1 for LASER_ON / LASER_OFF used
+tracks_def_by = 1; //0->coord_lines,1->laser,2->attrs //0 for Vase; 1 for LASER_ON / LASER_OFF used
 track_mid_len = 0; //10 for Vase
 //save_laser_off_tracks = 1;
 
 
-marked_attrs = {"A","VIT_TIR", "PUIS_LASER"}; //{"Flow_gas_2","Flow_gas_3","Feeder_Speed_2","Feeder_Speed_3"};
+marked_attrs = {"Flow_gas_2","Flow_gas_3","Feeder_Speed_2","Feeder_Speed_3"};
 
 marked_attrs_delta_csv = "./marked_deltas.csv";
 track_list_csv = "./track_list.csv";

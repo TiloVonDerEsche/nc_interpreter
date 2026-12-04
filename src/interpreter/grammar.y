@@ -637,9 +637,9 @@ int has_marked_attr_changed(const char* varname, float new_val) {
       if (strcmp(attr, varname) == 0) { //-> varname is marked_attr
         float old_val = get_var_val(varname);
         if(old_val != new_val) {
-          fprintf(marked_attrs_delta_file, "%lu, %lu, %s, %f, %f\n",
-            tid, pid, attr, old_val, new_val
-          );
+          fprintf(marked_attrs_delta_file, "%lu, %lu, %lu, %s, %f, %f\n",
+            tid, pid, (size_t)get_var_val("line")-1, attr, old_val, new_val
+          ); //TODO find out why line is one too large! Gets inited with 0, and incremented in flex, when '\n' is read. Unsure...
           return TRUE;
         }
       }
@@ -715,6 +715,6 @@ void set_var_incr(const char* varname, float fnum) {
 }
 
 int yyerror(const char* err_msg) {
-	printf("Error: %s, in: <%s>:<%d>\n", err_msg, active_fname, (int)get_var_val("line"));
+	printf("Error: %s, in: <%s>:<%lu>\n", err_msg, active_fname, (size_t)get_var_val("line"));
 	return 0;
 }

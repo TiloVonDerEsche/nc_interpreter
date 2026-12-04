@@ -49,7 +49,7 @@ int main(int argc, char *argv[])
     laser_status, laser_power,\
     machine_speed\
     ");
-    marked_attrs_delta_file = init_file(config.marked_attrs_delta_csv,"Track_id, Point_id,\
+    marked_attrs_delta_file = init_file(config.marked_attrs_delta_csv,"Track_id, Point_id, NC_Code_Line\
       attr_name,\
       old_val, new_val\
     ");
