@@ -164,6 +164,8 @@ DWORD WINAPI pipe_reader_thread(LPVOID lpParam) {
 #else
 void* pipe_reader_thread(void* arg) {
 #endif
+    printf("[3D_Vis] Starting pipe_reader_thread...\n");
+
     uint32_t received_value;
 
     // Read raw bytes from stdin file descriptor
@@ -172,11 +174,19 @@ void* pipe_reader_thread(void* arg) {
 #ifdef _WIN32
         DWORD total_read = 0;
         // Using ReadFile for Windows handles/stdin descriptor
-        BOOL success = ReadFile(GetStdHandle(STD_INPUT_HANDLE), &received_value, sizeof(uint32_t), &total_read, NULL);
-        if (!success || total_read == 0) { break; }
+	HANDLE hStdin = GetStdHandle(STD_INPUT_HANDLE);
+	fprintf(stdout, "[3D_Vis] Calling ReadFile on stdin handle: %p\n", hStdin); fflush(stdout);
+        BOOL success = ReadFile(hStdin, &received_value, sizeof(uint32_t), &total_read, NULL);
+        if (!success || total_read == 0) { 
+	   fprintf(stderr, "[3D_Vis] ReadFile failed or EOF reached.\n"
+		" GetLastError: %lu\n", GetLastError()); 
+           fflush(stderr);
+           break;}
+        //NOTE might cause unintended exiting
 #else
         bytes_read = read(0, &received_value, sizeof(uint32_t));
         if (bytes_read <= 0) { break; }
+        //NOTE might cause unintended exiting
 #endif
 
         if (received_value < numTracks) {
@@ -952,10 +962,16 @@ int main(int argc, char** argv) {
     glutInitWindowSize(800, 600);
     glutCreateWindow("3D Track Visualizer - Instanced");
 
-    if (glewInit() != GLEW_OK) {
-        printf("GLEW initialization failed\n");
+    GLenum err = glewInit();
+    if (err != GLEW_OK) {
+        fprintf(stderr,"[3D_Vis] Error: GLEW initialization failed: %s\n",
+		glewGetErrorString(err));
         return 1;
+    } else {
+      printf("[3D_Vis] Glew initialized sucessfully!\n");
     }
+
+
     const GLubyte* version = glGetString(GL_VERSION);
     printf("OpenGL Version: %s\n", version);
 
@@ -982,6 +998,8 @@ int main(int argc, char** argv) {
     glutSpecialUpFunc(specialKeyUp);
     glutTimerFunc(0, handle_movement, 0);
     glutCloseFunc(close_window_callback);
+    
+    printf("[3D_Vis] Entering GLUT main loop...\n");
     glutMainLoop();
 
     return 0;
