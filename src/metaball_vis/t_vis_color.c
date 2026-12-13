@@ -41,7 +41,7 @@ void map_color(Track* t);
 #define SIDEBAR_WIDTH 270
 
 typedef enum { CAM_FREECAM, CAM_ORBIT } CamMode;
-CamMode currentCamMode = CAM_FREECAM;
+CamMode currentCamMode = CAM_ORBIT;
 
 //Camera variables
 float camX = 0.0f, camY = 0.0f, camZ = 50.0f;
@@ -1310,7 +1310,7 @@ int main(int argc, char** argv) {
     initInstancedBuffers();
 
     // Compile compute shader once & build initial voxel metaball VBO on GPU
-    float testVoxelSize = 1.0f;
+    float testVoxelSize = 0.1f;
     float testMergeThreshold = 0.1f;
     initVoxelMetaballGPU(
         tracks,
