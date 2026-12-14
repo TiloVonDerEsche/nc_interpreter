@@ -11,5 +11,5 @@ else
 fi
 echo ""
 
-make -C ./src/3d_vis/opengl TARGET=WIN64
-make -C ./src/3d_vis/opengl clean
+make -C ./src/3d_vis TARGET=WIN64
+make -C ./src/3d_vis clean

@@ -10,5 +10,5 @@ else
 fi
 echo ""
 
-make -C ./src/3d_vis/opengl
+make -C ./src/3d_vis
 # make -C ./src/3d_vis/opengl clean

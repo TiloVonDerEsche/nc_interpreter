@@ -11,5 +11,5 @@ else
   echo "Compilation failed."
 fi
 
-make -C ./src/3d_vis/opengl TARGET=XP
-make -C ./src/3d_vis/opengl clean
+make -C ./src/3d_vis TARGET=XP
+make -C ./src/3d_vis clean
