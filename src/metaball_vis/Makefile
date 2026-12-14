@@ -50,7 +50,7 @@ else
     LDFLAGS =
 endif
 
-OUT = $(ROOT_DIR)3d_track_visualizer$(SUFFIX).$(EXE)
+OUT = $(ROOT_DIR)meta_ball_visualizer$(SUFFIX).$(EXE)
 
 
 # --- Rules ---
