@@ -42,12 +42,10 @@ int main(int argc, char *argv[])
       machine_speed\
       ");}
   tl = init_file(config.track_list_csv,"Track_id,\
-    T_start_x,T_start_y,T_start_z,\
-    T_end_x,T_end_y,T_end_z,\
-    B,C,\
-    G_code,\
-    laser_status, laser_power,\
-    machine_speed\
+    T_start_x,T_start_y,T_start_z,  \
+    T_end_x,  T_end_y,  T_end_z,    \
+    B,          C,      \
+    G, laser_status,laser_power,machine_speed\
     ");
     marked_attrs_delta_file = init_file(config.marked_attrs_delta_csv,"Track_id, Point_id, NC_Code_Line\
       attr_name,\

@@ -648,7 +648,7 @@ int has_marked_attr_changed(const char* varname, float new_val) {
 }
 
 void write_track_line() {
-  fprintf(tl,"%lu,%f,%f,%f, %f,%f,%f, %f,%f, %u, %u,%f, %f\n",
+  fprintf(tl, "%6lu, %10.3f, %10.3f, %10.3f, %10.3f, %10.3f, %10.3f, %10.3f, %10.3f, %6u, %6u, %10.3f, %10.3f\n",
   tid++,
   t_start.x, t_start.y, t_start.z,
   t_end.x, t_end.y, t_end.z,
