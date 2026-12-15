@@ -663,7 +663,7 @@ void write_track_line() {
 //nc-coord-line -> a line modifying XYZ or BC
 void write_ncc_line(vec3D p) {
   if(!config.save_ncc_points) {return;}
-  fprintf(ncc_points,"%lu, %lu, %f,%f,%f, %f,%f, %u, %u,%f, %f\n",
+  fprintf(ncc_points,"%6lu, %6lu, %10.3f, %10.3f, %10.3f, %10.3f, %10.3f, %6u, %6u, %10.3f, %10.3f\n",
   tid, pid++,
   p.x, p.y, p.z,
   get_var_val("B"), get_var_val("C"),

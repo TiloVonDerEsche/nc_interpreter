@@ -34,12 +34,12 @@ int main(int argc, char *argv[])
     setvbuf(hmhis, NULL, _IONBF, 0);  // disable buffering
   }
   if(config.save_ncc_points) {
-    ncc_points = init_file(config.ncc_points_csv, "Track_id,Point_id,\
-      x,y,z,\
-      B,C,\
-      G_code,\
-      laser_status, laser_power,\
-      machine_speed\
+    ncc_points = init_file(config.ncc_points_csv, "Track_id, Point_id,  x,\
+          y,\
+          z,\
+          B,\
+          C,\
+          G, laser_status,laser_power,machine_speed\
       ");}
   //matched ident of write_track_line printf: %f10.3 %6u %6lu
   //TODO automate ident using %*f.3, to accommodate changed track_list format

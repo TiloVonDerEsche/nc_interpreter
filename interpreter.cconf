@@ -24,7 +24,7 @@ mpf_file = "./test.nc";
 debug_bitmap = 0;
 hmhis_to_stdout = 0;
 hmhis_to_file = 0;
-save_ncc_points = 0;
+save_ncc_points = 1;
 
 /*Order:
 1->XYZ
