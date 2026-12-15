@@ -41,6 +41,8 @@ int main(int argc, char *argv[])
       laser_status, laser_power,\
       machine_speed\
       ");}
+  //matched ident of write_track_line printf: %f10.3 %6u %6lu
+  //TODO automate ident using %*f.3, to accommodate changed track_list format
   tl = init_file(config.track_list_csv,"Track_id,\
     T_start_x,T_start_y,T_start_z,  \
     T_end_x,  T_end_y,  T_end_z,    \
