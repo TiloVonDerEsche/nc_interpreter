@@ -88,7 +88,7 @@ const char* computeShaderSource =
     "    float wSum = 0.0;\n"
     "    outCol = vec3(0.0);\n"
     "\n"
-    "    const float eps = 1e-4;\n"
+    "    const float eps = 1e-4; //dampening factor for division by distSq\n"
     "    for (int i = 0; i < uSphereCount; i++) {\n"
     "        vec3 c = spheres[i].posRadius.xyz;\n"
     "        float r = spheres[i].posRadius.w;\n"

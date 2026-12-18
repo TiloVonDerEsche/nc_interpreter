@@ -34,7 +34,7 @@ float evalField(vec3 p, out vec3 outCol) {
     float wSum = 0.0;
     outCol = vec3(0.0);
 
-    const float eps = 1e-4;
+    const float eps = 1e-4; //dampening factor for division by distSq
     for (int i = 0; i < uSphereCount; i++) {
         vec3 c = spheres[i].posRadius.xyz;
         float r = spheres[i].posRadius.w;
