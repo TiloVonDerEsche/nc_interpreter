@@ -87,6 +87,8 @@ tracks_def_by=LASER, if set to 1. tracks_def_by=ATTRS, if set to 2, which is ide
 - **`0.4.0.0`** Shader, VBO use for increased FPS. Positional and rotational live debug text, in the 3D vis. Target is T_start of Track with `current_TID` 
 - **`0.4.0.5`** Compiling Color_Config into an AST, for greatly reduced start-up time.
 - **`0.4.1.2`** Receiving uint32 values for current_TID through a stdin pipe.
+- **`0.4.1.3`** Sidepanel with debug text and buttons
+- **`0.4.1.4`** Orbit Mode. Use sidepanel button to switch between `CAM_ORBIT` and `_FREECAM` mode. Zoom with `W`/`S`, travel along the oribt circle with `A` / `D`. `SPACE`/`C` for pitch control. Drag `LMB` for Paning/Rotating. The orbit center is the target vertex, i.e. the current_TID track_start. 
 
 # Building **`generate_track_list.exe`** yourself:
 Requirements:
