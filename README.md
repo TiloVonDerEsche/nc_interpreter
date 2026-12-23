@@ -14,7 +14,7 @@ This Repository contains GNU: `Bison`, `Flex` and `C` Code, which defines a NC I
 The M400 NC programs often use `LASER_ON` and `LASER_OFF` commands.<br>
 We then define a track to be the span of 3D points, while the laser is active.<br>
 For that case select `tracks_def_by = 1;`, see below.<br>
-*NOTE*: We could set the type of tracks_def_by to enum, and have valuations: `LASER`, `ATTRS`, `COORD_LINES` <br>
+*NOTE*: We could set the type of tracks_def_by to enum, and have valuations: `LASER`, `ATTRS`, `COORD_LINES`, or define the enum valuations as Constants, with values 0, 1, 2 <br>
 
 `Tracks_def_by`_coord_lines
 should be equal to using 
