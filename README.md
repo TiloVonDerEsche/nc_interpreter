@@ -16,12 +16,12 @@ We then define a track to be the span of 3D points, while the laser is active.<b
 For that case select `tracks_def_by = 1;`, see below.<br>
 *NOTE*: We could set the type of tracks_def_by to enum, and have valuations: `LASER`, `ATTRS`, `COORD_LINES`, or define the enum valuations as Constants, with values 0, 1, 2 <br>
 
-`Tracks_def_by`_coord_lines
+`Tracks_def_by`*_coord_lines*
 should be equal to using 
-`Tracks_def_by`_attrs
+`Tracks_def_by`*_attrs*
 with `attrs_bitmap=7;`
-`Tracks_def_by`_attrs checks if an attribute which got selected through the attrs_bitmap,
-received a new value
+`Tracks_def_by`*_attrs* checks if an attribute which got selected through the attrs_bitmap,
+received a new value.
 <br>
 The NC Interpreter is designed around the dialect of the AddUp M400 machine. <br>
 The following Sinumerik manual seems to describe that dialect: <br>
