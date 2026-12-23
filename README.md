@@ -74,6 +74,7 @@ tracks_def_by=LASER, if set to 1. tracks_def_by=ATTRS, if set to 2, which is ide
 - **`0.3.8.2`** Include CALL's, which execute specified NC files.
 - **`0.3.9.3`** `SEP`arator free grammar. i.e. flex is ignoring them.
   <t>Linebreaks are still used, since our track_def_by`COORD_LINES`/`ATTRS` logic, is linewise.
+- **`0.4.1.0`** `REPEAT START_LABEL END_LABEL P=<iter_num>`x, and fixed REPEAT bug
 - **`0.6`** Complex user-variable types and functions.
 
 # Version-Features of **`3d_track_visualizer.exe`**:
