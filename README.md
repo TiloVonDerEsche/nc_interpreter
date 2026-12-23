@@ -34,7 +34,8 @@ https://cache.industry.siemens.com/dl/files/354/109779354/att_1019648/v1/MC_ncpr
    - **`print_strs`** — Puts strings of the NC Code, which are denoted by these quotation marks: "A valid String!", when set to 1, on stdout.
    - **`hmhis_to_stdout`** — Enables hashmap (memory of variables) snapshot printing to stdout, for every NC code line, when set to 1.
    - **`hmhis_to_file`** — Enables hashmap (memory of variables) snapshot printing to hmhis.json file, for every NC code line, when set to 1
-   - **`tracks_def_by_laser`** — Enables experimental track defined by track_mid_len and coordinate-modification-lines (coord-lines), when set to 0.
+   - **`tracks_def_by`** — coord_lines, if set to 0, which uses track_mid_len.
+tracks_def_by=LASER, if set to 1. tracks_def_by=ATTRS, if set to 2, which is identical to track_def_by=COORD_LINES,if attrs_bitmap=7. 
    - **`track_mid_len`** — Defines how many coord-lines to ignore, between track start- A, and end-point B, when using `tracks_def_by_laser=0`.
    - **`nc_file`** — Sets the path of the NC code file. 'mpf_file' is the deprecated name for 'nc_file'.
    - **`track_list_csv`** — Sets the path of the `track_list.csv` output file.
