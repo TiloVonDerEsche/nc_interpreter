@@ -9,7 +9,7 @@ This Repository contains GNU: `Bison`, `Flex` and `C` Code, which defines a NC I
 - `laser_status`                        Set via LASER_ON LASER_OFF
 - `machine_speed`                       Set via VIT_TIR or F
 - `G_code`                              Set via G
-<br>
+
 # Track Definition:
 The M400 NC programs often use `LASER_ON` and `LASER_OFF` commands.<br>
 We then define a track to be the span of 3D points, while the laser is active.<br>
