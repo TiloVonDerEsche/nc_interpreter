@@ -107,7 +107,7 @@ Under the Releases tab you can download the latest binaries / executables, and t
 Download the binaries from Releases, or click here: [![GitHub release (latest by date)](https://img.shields.io/github/v/release/TiloVonDerEsche/nc_geometry)](https://github.com/TiloVonDerEsche/nc_geometry/releases/latest)
 
 # Used by:
-https://github.com/CIMTT-Kiel/schmelz-ki
+https://github.com/CIMTT-Kiel/schmelz-ki <br>
 https://github.com/TiloVonDerEsche/Voxel-Meta-Spheres
 
 # Credits:
