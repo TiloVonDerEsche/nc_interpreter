@@ -28,7 +28,7 @@ OUT = ./../../generate_track_list$(SUFFIX)$(EXE)
 $(OUT): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(OUT) -lm $(LDFLAGS)
 
-# Generic rule for all .o files to save space
+# Generic rule for all .o
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -38,7 +38,6 @@ stack.o: ./stack/stack.c ./stack/stack.h
 frames.o: ./stack/frames.c ./stack/frames.h
 	$(CC) $(CFLAGS) -c ./stack/frames.c -o frames.o
 
-# Keep your Flex/Bison rules as they are (using Linux natives)
 lex.yy.c: flex.l grammar.tab.h
 	flex flex.l
 
